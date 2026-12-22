@@ -2,60 +2,119 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pathfinders</title><meta name="description" content="The mission-control landing site for the Pathfinders trading community, bridging the gap between active trading and long-term wealth building.">
 <link rel="icon" href="images/hero.jpg"><style>
-*{box-sizing:border-box}body{margin:0;background:#070b14;color:#e8edf7;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
-a{color:inherit}.wrap{max-width:1100px;margin:auto;padding:0 24px}section{padding:96px 0}
-.hero{min-height:100vh;display:flex;align-items:center;text-align:center;background:radial-gradient(900px 500px at 50% -10%,#1d3a6e55,transparent),radial-gradient(2px 2px at 20% 30%,#fff8,transparent),radial-gradient(2px 2px at 80% 20%,#fff6,transparent),radial-gradient(1px 1px at 60% 70%,#fff8,transparent),#070b14}
-.hero img.logo{width:min(520px,90vw);border-radius:24px}.pill{display:inline-flex;gap:12px;align-items:center;border:1px solid #ffffff2a;background:#ffffff10;border-radius:999px;padding:10px 18px;text-decoration:none;margin-bottom:28px}
-h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.05;margin:.4em 0}h2{font-size:clamp(2rem,4vw,3rem);line-height:1.15;text-align:center}h3{margin:.4em 0}.muted{color:#a9b4c8}.center{text-align:center}
-.btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:32px}.btn{padding:16px 30px;border-radius:14px;text-decoration:none;font-weight:700;background:#f5b921;color:#111}.btn.alt{background:#5865F2;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}.card{border:1px solid #ffffff1f;background:#ffffff08;border-radius:20px;padding:32px}.card img{width:120px;height:120px;object-fit:contain}
-.price{font-size:3rem;font-weight:800}.strike{text-decoration:line-through;color:#a9b4c8}.stars{color:#f5b921;letter-spacing:3px}
-input,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #ffffff2a;background:#0d1424;color:#fff;margin:8px 0 16px;font:inherit}
-button{padding:14px 28px;border:0;border-radius:12px;background:#f5b921;font-weight:700;cursor:pointer}.starbtn{background:none;color:#667;font-size:28px;padding:2px}.starbtn.on{color:#f5b921}
-footer{border-top:1px solid #ffffff1f;padding:56px 0;text-align:center}footer img{width:64px;height:64px;border-radius:50%;object-fit:cover}
-ol{max-width:700px;margin:auto;font-size:1.1rem}ol li{margin:14px 0}.vault{max-width:800px;margin:32px auto 0;text-align:center}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#0a1730;color:#eef2fa;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:inherit}.wrap{max-width:1080px;margin:auto;padding:0 24px}section{padding:80px 0}
+.orange{color:#f5821f}.muted{color:#aebbd2}.center{text-align:center}
+h1{font-size:clamp(2.3rem,5.5vw,4rem);line-height:1.08;margin:.5em 0 .35em;font-weight:800}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.15;text-align:center;margin:.2em 0 .4em;font-weight:800}
+h3{margin:.3em 0}
+.hero{text-align:center;padding:72px 0 88px;background:radial-gradient(800px 480px at 50% -5%,#1c3a6e 0%,transparent 65%),radial-gradient(2px 2px at 18% 28%,#ffffff99,transparent),radial-gradient(2px 2px at 82% 18%,#ffffff77,transparent),radial-gradient(1.5px 1.5px at 64% 66%,#ffffff88,transparent),radial-gradient(1.5px 1.5px at 30% 78%,#ffffff66,transparent),#0a1730}
+.patch{width:min(300px,72vw);aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 70px #f5821f66,0 0 140px #2b5cab88}
+.hero .sub{font-size:1.2rem;max-width:720px;margin:0 auto;color:#c3cfe2}
+.btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{padding:15px 32px;border-radius:12px;text-decoration:none;font-weight:700;background:#f5821f;color:#fff;border:2px solid #f5821f}
+.btn:hover{background:#ff9233}
+.btn.alt{background:transparent;color:#eef2fa;border:2px solid #5b6f92}
+.btn.alt:hover{border-color:#f5821f;color:#f5821f}
+.pill{display:inline-flex;gap:10px;align-items:center;border:1px solid #f5821f88;background:#f5821f1a;color:#ffb26b;border-radius:999px;padding:9px 20px;text-decoration:none;margin-top:30px;font-size:.95rem;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{border:1px solid #ffffff22;background:#101f3d;border-radius:18px;padding:32px}
+.card .icon{font-size:1.7rem}
+.goal{color:#ffb26b;font-weight:600}
+.vault{margin-top:24px;background:linear-gradient(135deg,#f5821f,#d96a0d);color:#fff;text-align:center;border:none}
+.vault .muted{color:#ffe3c8}
+.feat{display:flex;gap:18px;align-items:flex-start;text-align:left}
+.feat img{width:56px;height:56px;object-fit:contain;flex:none}
+.feat p{margin:.2em 0}
+.kicker{text-align:center;color:#f5821f;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
+.offer{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;margin-top:40px;align-items:stretch}
+.line{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #ffffff1c}
+.line:last-of-type{border-bottom:none}
+.line .p{font-weight:700;white-space:nowrap}
+.total{display:flex;justify-content:space-between;padding-top:16px;font-weight:800}
+.strike{text-decoration:line-through;color:#aebbd2}
+.dollar{background:linear-gradient(160deg,#f5821f,#d96a0d);color:#fff;border:none;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.dollar .price{font-size:4.2rem;font-weight:800;line-height:1}
+.dollar .muted{color:#ffe3c8}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:44px 0 8px;text-align:center}
+.step .num{width:52px;height:52px;margin:0 auto 14px;border:2px solid #f5821f;color:#f5821f;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.25rem}
+.stars{color:#f5821f;letter-spacing:3px}
+.review .who{color:#f5821f;font-weight:700}
+input,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #ffffff2e;background:#0d1c38;color:#fff;margin:8px 0 16px;font:inherit}
+button{padding:14px 28px;border:0;border-radius:12px;background:#f5821f;color:#fff;font-weight:700;cursor:pointer;font:inherit}
+.starbtn{background:none;color:#5b6f92;font-size:28px;padding:2px}.starbtn.on{color:#f5821f}
+.cta{border:2px solid #f5821f66;border-radius:22px;padding:56px 32px;text-align:center;background:#101f3d}
+details{max-width:760px;margin:0 auto;border:1px solid #ffffff22;border-radius:16px;background:#101f3d;padding:8px 28px}
+summary{cursor:pointer;font-weight:800;font-size:1.3rem;padding:16px 0;text-align:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:" ▾";color:#f5821f}
+details ol{font-size:1.05rem;padding-bottom:16px}
+details li{margin:12px 0}
+footer{border-top:1px solid #ffffff1f;padding:48px 0;text-align:center}
+footer img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+footer .disc{max-width:820px;margin:18px auto 0;font-size:.85rem;color:#8fa0ba}
+@media(max-width:760px){.grid2,.offer,.steps{grid-template-columns:1fr}section{padding:60px 0}.hero{padding:52px 0 64px}}
 </style></head><body>
+
 <section class="hero"><div class="wrap">
-<a class="pill" href="#partner-offer">Partner Offer — Premium members get their first month for $1.00 · See the offer →</a><br>
-<img class="logo" src="images/lockup.png" alt="Pathfinders mission patch logo">
-<h1>Discovering a financial path<br>— friends helping friends.</h1>
-<p class="muted" style="font-size:1.25rem;max-width:760px;margin:auto">A trading community that coaches members through the entire journey — built from reputable names off the AfterHour social trading app.</p>
-<div class="btns"><a class="btn alt" href="https://discord.gg/2FAxcrNEFH" target="_blank" rel="noopener">Join the Discord</a><a class="btn" href="https://whop.com/pathfinder-entertainment" target="_blank" rel="noopener">Join on Whop</a></div>
+<img class="patch" src="images/hero.jpg" alt="Pathfinders mission patch logo">
+<h1>Discovering a financial path<br><span class="orange">— friends helping friends.</span></h1>
+<p class="sub">A trading community that coaches members through the entire journey — built from reputable names off the AfterHour social trading app.</p>
+<div class="btns"><a class="btn" href="https://discord.gg/2FAxcrNEFH" target="_blank" rel="noopener">Join the Discord</a><a class="btn alt" href="https://whop.com/pathfinder-entertainment" target="_blank" rel="noopener">Join on Whop</a></div>
+<br><a class="pill" href="#partner-offer">Partner Offer — Premium members get their first month of TraderMatrix for $1.00 · See the offer →</a>
 </div></section>
 
-<section><div class="wrap"><h2>A lot of people learn how to MAKE.<br>Few learn how to KEEP.</h2>
-<div class="grid">
-<div class="card center"><div style="font-size:2rem">⚔️</div><h3>HUNTERS</h3><p><strong>Trade with the Mentors</strong></p><p class="muted">Options, momentum plays, runners, scalps — active income strategies. Learn to read the market and execute alongside experienced traders in real time.</p><p>Goal: Generate cash flow and trading experience.</p></div>
-<div class="card center"><div style="font-size:2rem">🏰</div><h3>BUILDERS</h3><p><strong>Long-Term Holds &amp; Portfolio</strong></p><p class="muted">Growth stocks, conviction plays, dividend positions — wealth building strategies. Turn temporary wins into permanent ownership.</p><p>Goal: Build lasting wealth over time.</p></div>
+<section><div class="wrap">
+<h2>A lot of people learn how to <span class="orange">MAKE money.</span><br>Few learn how to <span class="orange">KEEP it.</span></h2>
+<div class="grid2" style="margin-top:40px">
+<div class="card"><div class="icon">⚔️</div><h3>HUNTERS</h3><p><strong>Trade with the Mentors</strong></p><p class="muted">Options, momentum plays, runners, scalps — active income strategies. Learn to read the market and execute alongside experienced traders in real time.</p><p class="goal">Goal: Generate cash flow and trading experience.</p></div>
+<div class="card"><div class="icon">🏰</div><h3>BUILDERS</h3><p><strong>Long-Term Holds &amp; Portfolio</strong></p><p class="muted">Growth stocks, conviction plays, dividend positions — wealth building strategies. Turn temporary wins into permanent ownership.</p><p class="goal">Goal: Build lasting wealth over time.</p></div>
 </div>
-<p class="center muted" style="max-width:760px;margin:40px auto 0">Hunter → Builder. Instead of resetting to zero after every win, quietly build a portfolio that compounds. Trade to earn — invest to keep.</p>
+<p class="center muted" style="max-width:760px;margin:36px auto 0">Hunter → Builder. Instead of resetting to zero after every win, quietly build a portfolio that compounds. Trade to earn — invest to keep.</p>
 <div class="card vault"><h3>🔐 The Pathfinder Vault</h3><p class="muted">Every Friday, move a portion of profits into long-term shares, retirement accounts, or dividend positions. Discipline over dopamine.</p></div>
 </div></section>
 
-<section><div class="wrap"><h2>What you get inside</h2><p class="center muted">Everything you need to grow as a trader — community, education, and live mentorship.</p>
-<div class="grid" id="features"></div></div></section>
+<section><div class="wrap"><h2>What you get inside</h2>
+<p class="center muted">Everything you need to grow as a trader — community, education, and live mentorship.</p>
+<div class="grid2" id="features" style="margin-top:40px"></div></div></section>
 
-<section id="partner-offer"><div class="wrap"><p class="center" style="color:#f5b921;font-weight:700">Partner Offer</p>
-<h2>Your first month of TraderMatrix is $1.00.</h2>
+<section id="partner-offer"><div class="wrap">
+<p class="kicker">Partner Offer</p>
+<h2>Your first month of TraderMatrix is <span class="orange">$1.00.</span></h2>
 <p class="center muted" style="max-width:760px;margin:auto">Pathfinders Premium members get the full TraderMatrix bundle for a dollar. The data desk that sits next to the Discord: dealer positioning, options flow and levels on your charts.</p>
-<div class="card" style="max-width:820px;margin:40px auto"><img src="images/logo.png" alt="Pathfinders powered by TraderMatrix" style="width:100%;height:auto;border-radius:12px">
-<div class="grid" style="margin-top:24px">
-<div><h3>TraderMatrix Premium</h3><p class="muted">Every tool on the platform, no feature gates</p></div>
-<div><h3>Vespryx dealer overlay</h3><p class="muted">On TradingView, web and desktop</p></div>
-<div><h3>Indicator suite</h3><p class="muted">The full suite, any chart</p></div>
-<div><h3>Broker &amp; Journal Connection</h3><p class="muted">Read-only sync into your journal</p></div></div>
-<p>All three products included · Bought separately <span class="strike">$102.96</span></p>
-<p>Your first month <span class="price">$1.00</span> then $49.99/mo<br><span class="muted">Cancel anytime from Settings.</span></p>
-<ol><li>Hold the Premium Member role in the Pathfinders Discord.</li><li>Hit Verify with Discord. TraderMatrix only checks that you are in the server with the role.</li><li>Claim. Checkout is already priced at $1.00.</li></ol>
+<div class="offer">
+<div class="card">
+<img src="images/lockup.png" alt="TraderMatrix" style="width:min(340px,100%);height:auto;display:block;margin:0 auto 8px">
+<div class="line"><div><strong>TraderMatrix Premium</strong><br><span class="muted">Every tool on the platform, no feature gates</span></div><div class="p">$49.99</div></div>
+<div class="line"><div><strong>Vespryx dealer overlay</strong><br><span class="muted">On TradingView, web and desktop</span></div><div class="p">$34.99</div></div>
+<div class="line"><div><strong>Indicator suite</strong><br><span class="muted">The full suite, any chart</span></div><div class="p">$7.99</div></div>
+<div class="line"><div><strong>Broker &amp; Journal Connection</strong><br><span class="muted">Read-only sync into your journal</span></div><div class="p">$9.99</div></div>
+<div class="total"><span>All three products included · Bought separately</span><span class="strike">$102.96</span></div>
+</div>
+<div class="card dollar">
+<p style="margin:0;font-weight:700">Your first month</p>
+<div class="price">$1.00</div>
+<p>then $49.99/mo</p>
+<p class="muted">Cancel anytime from Settings.</p>
+</div>
+</div>
+<div class="steps">
+<div class="step"><div class="num">1</div><p>Hold the Premium Member role in the Pathfinders Discord.</p></div>
+<div class="step"><div class="num">2</div><p>Hit Verify with Discord. TraderMatrix only checks that you are in the server with the role.</p></div>
+<div class="step"><div class="num">3</div><p>Claim. Checkout is already priced at $1.00.</p></div>
+</div>
 <div class="btns"><a class="btn" href="https://www.tradermatrix.pro/partners/pathfinders" target="_blank" rel="noopener">Verify with Discord to claim $1.00</a></div>
-<p class="muted" style="font-size:.9rem">Charged $1.00 today, then $49.99/month. Requires the Premium Member role in the Pathfinders Discord. New TraderMatrix customers only, one per person. Billing and cancellation are handled by TraderMatrix.</p>
-</div></div></section>
+<p class="center muted" style="font-size:.9rem;max-width:760px;margin:24px auto 0">Charged $1.00 today, then $49.99/month. Requires the Premium Member role in the Pathfinders Discord. New TraderMatrix customers only, one per person. Billing and cancellation are handled by TraderMatrix.</p>
+</div></section>
 
-<section><div class="wrap center"><img src="images/thumbsup.png" alt="Thumbs up astronaut" style="width:180px">
-<h2>Built from reputable traders</h2><p class="muted" style="max-width:760px;margin:auto">Pathfinders is built from established, reputable names from the AfterHour social trading app. We coach members through the entire journey — not just dropping signals, but teaching you how to think, plan, and execute with discipline.</p></div></section>
+<section><div class="wrap center"><img src="images/thumbsup.png" alt="Thumbs up astronaut" style="width:150px">
+<h2>Built from reputable traders</h2>
+<p class="muted" style="max-width:760px;margin:auto">Pathfinders is built from established, reputable names from the AfterHour social trading app. We coach members through the entire journey — not just dropping signals, but teaching you how to think, plan, and execute with discipline.</p></div></section>
 
-<section><div class="wrap"><h2>What members are saying</h2><p class="center muted">Real stories from real Pathfinders community members.</p>
-<div class="grid" id="reviews"></div>
+<section><div class="wrap"><h2>What members are saying</h2>
+<p class="center muted">Real stories from real Pathfinders community members.</p>
+<div class="grid2" id="reviews" style="margin-top:40px"></div>
 <div class="card" style="max-width:640px;margin:48px auto 0"><h3 class="center">Share your experience</h3><p class="center muted">A member of our community? We'd love to hear your story.</p>
 <form id="reviewForm"><label>Your name or handle<input name="name" required></label>
 <label>Rating: <span id="stars"></span></label>
@@ -63,23 +122,34 @@ ol{max-width:700px;margin:auto;font-size:1.1rem}ol li{margin:14px 0}.vault{max-w
 <button type="submit">Submit Review</button><p id="formMsg" class="muted"></p></form></div>
 </div></section>
 
-<section><div class="wrap center"><h2>We're not just hitting plays.<br>We're building financial futures.</h2>
+<section><div class="wrap"><div class="cta">
+<h2>We're not just hitting plays.<br>We're building financial futures.</h2>
 <p class="muted">Whether you're just getting started or sharpening your edge — there's a seat for you at the table.</p>
-<div class="btns"><a class="btn alt" href="https://discord.gg/2FAxcrNEFH" target="_blank" rel="noopener">Join the Discord</a><a class="btn" href="https://whop.com/pathfinder-entertainment" target="_blank" rel="noopener">Join on Whop</a></div>
-<p style="margin-top:28px"><a href="https://www.tradermatrix.pro/partners/pathfinders" target="_blank" rel="noopener">Already Premium? Claim your $1.00 first month of TraderMatrix</a></p></div></section>
+<div class="btns"><a class="btn" href="https://discord.gg/2FAxcrNEFH" target="_blank" rel="noopener">Join the Discord</a><a class="btn alt" href="https://whop.com/pathfinder-entertainment" target="_blank" rel="noopener">Join on Whop</a></div>
+<p style="margin-top:28px"><a class="orange" href="https://www.tradermatrix.pro/partners/pathfinders" target="_blank" rel="noopener">Already Premium? Claim your $1.00 first month of TraderMatrix</a></p>
+</div></div></section>
 
-<section><div class="wrap"><h2>5 Core Trading Principles</h2><ol>
-<li>Never invest everything you have.</li><li>Never go all-in on one trade or trade on a friend's hunch — research first.</li>
-<li>Learn as much as you can before trading; knowledge reduces risk.</li><li>Control your emotions; don't let FOMO or gut feelings drive your portfolio.</li>
-<li>Never chase a missed trade — wait for the next opportunity.</li></ol></div></section>
+<section style="padding-top:0"><div class="wrap">
+<details><summary>5 Core Trading Principles</summary><ol>
+<li>Never invest everything you have.</li>
+<li>Never go all-in on one trade or trade on a friend's hunch — research first.</li>
+<li>Learn as much as you can before trading; knowledge reduces risk.</li>
+<li>Control your emotions; don't let FOMO or gut feelings drive your portfolio.</li>
+<li>Never chase a missed trade — wait for the next opportunity.</li>
+</ol></details>
+</div></section>
 
-<footer><img src="images/hero.jpg" alt="Pathfinders logo"><p>Pathfinders © <span id="yr"></span></p></footer>
+<footer><div class="wrap">
+<img src="images/hero.jpg" alt="Pathfinders mission patch logo">
+<p>© <span id="yr">2026</span> Pathfinders. All rights reserved.</p>
+<p class="disc">We are not financial advisors. Everything shared is based on personal experience, independent research, and time in the market. Trading carries real risk. You are always responsible for your own trades and your own account — the wins are yours, and the losses are yours too. This space exists to educate and challenge your thinking, not to provide guarantees or financial advice.</p>
+</div></footer>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 const features=[["images/takeoff.png","Live Mentor Trade Alerts","Real-time calls from experienced traders. See entries, exits, and the reasoning behind every play."],["images/flag.png","Education Channels","Options 101, charts & technical analysis, recommended books, earnings calendars — learn at your own pace."],["images/diamond.png","Trading News & Community","Stay on top of market-moving events. Chat with fellow traders, share ideas, and sharpen your edge together."],["images/thumbsup.png","Long-Term Portfolio Guidance","Conviction plays, dividend strategies, and growth positions. Build wealth that lasts beyond the next trade."],["images/takeoff.png","Full Journey Coaching","From your first option to portfolio management — we don't just drop signals, we walk beside you the whole way."]];
-document.getElementById('features').innerHTML=features.map(f=>`<div class="card center"><img src="${f[0]}" alt=""><h3>${f[1]}</h3><p class="muted">${f[2]}</p></div>`).join('');
+document.getElementById('features').innerHTML=features.map(f=>`<div class="card feat"><img src="${f[0]}" alt=""><div><h3>${f[1]}</h3><p class="muted">${f[2]}</p></div></div>`).join('');
 const reviews=[["Dislongates_Ai","Was pleasantly surprised to see how organized and personal this group of people freeballers got going on is, (no offense to you) guys a stand up human being who cares bout his community and makes some insane calls. Terri and Legitimate is cool AF too. Up 4k so far in 2 months."],["ltdan565666","Super great group of people, awesome information and discussion daily. Perfect for all experience levels of investors or day traders"],["soulwalker_kor","Joined early for hearing interviews of stock traders and growth company CEOs. Stuck because of the expertise offered in Options trades, Futures, Stocks. Never looked back, Good people, solid DD and transparent trading shared. I've improved my own game while having fun!"]];
-document.getElementById('reviews').innerHTML=reviews.map(r=>`<div class="card"><div class="stars">★★★★★</div><p>“${r[1]}”</p><p class="muted">— ${r[0]}</p></div>`).join('');
+document.getElementById('reviews').innerHTML=reviews.map(r=>`<div class="card review"><div class="stars">★★★★★</div><p>“${r[1]}”</p><p class="who">— ${r[0]}</p></div>`).join('');
 let rating=0;const stars=document.getElementById('stars');
 for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.className='starbtn';b.textContent='★';b.onclick=()=>{rating=i;[...stars.children].forEach((s,j)=>s.classList.toggle('on',j<i))};stars.appendChild(b)}
 document.getElementById('reviewForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),msg=document.getElementById('formMsg');

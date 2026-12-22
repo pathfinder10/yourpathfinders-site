@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partners — Pathfinders</title><meta name="description" content="The mission-control landing site for the Pathfinders trading community, bridging the gap between active trading and long-term wealth building.">
+<link rel="icon" href="images/hero.jpg"><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#0a1730;color:#eef2fa;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:inherit}.wrap{max-width:1080px;margin:auto;padding:0 24px}section{padding:80px 0}
+.orange{color:#f5821f}.muted{color:#aebbd2}.center{text-align:center}
+h1{font-size:clamp(2.3rem,5.5vw,4rem);line-height:1.08;margin:.5em 0 .35em;font-weight:800}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.15;text-align:center;margin:.2em 0 .4em;font-weight:800}
+h3{margin:.3em 0}
+.hero{text-align:center;padding:72px 0 88px;background:radial-gradient(800px 480px at 50% -5%,#1c3a6e 0%,transparent 65%),radial-gradient(2px 2px at 18% 28%,#ffffff99,transparent),radial-gradient(2px 2px at 82% 18%,#ffffff77,transparent),radial-gradient(1.5px 1.5px at 64% 66%,#ffffff88,transparent),radial-gradient(1.5px 1.5px at 30% 78%,#ffffff66,transparent),#0a1730}
+.patch{width:min(300px,72vw);aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 70px #f5821f66,0 0 140px #2b5cab88}
+.hero .sub{font-size:1.2rem;max-width:720px;margin:0 auto;color:#c3cfe2}
+.btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{padding:15px 32px;border-radius:12px;text-decoration:none;font-weight:700;background:#f5821f;color:#fff;border:2px solid #f5821f}
+.btn:hover{background:#ff9233}
+.btn.alt{background:transparent;color:#eef2fa;border:2px solid #5b6f92}
+.btn.alt:hover{border-color:#f5821f;color:#f5821f}
+.pill{display:inline-flex;gap:10px;align-items:center;border:1px solid #f5821f88;background:#f5821f1a;color:#ffb26b;border-radius:999px;padding:9px 20px;text-decoration:none;margin-top:30px;font-size:.95rem;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{border:1px solid #ffffff22;background:#101f3d;border-radius:18px;padding:32px}
+.card .icon{font-size:1.7rem}
+.goal{color:#ffb26b;font-weight:600}
+.vault{margin-top:24px;background:linear-gradient(135deg,#f5821f,#d96a0d);color:#fff;text-align:center;border:none}
+.vault .muted{color:#ffe3c8}
+.feat{display:flex;gap:18px;align-items:flex-start;text-align:left}
+.feat img{width:56px;height:56px;object-fit:contain;flex:none}
+.feat p{margin:.2em 0}
+.kicker{text-align:center;color:#f5821f;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
+.offer{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;margin-top:40px;align-items:stretch}
+.line{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #ffffff1c}
+.line:last-of-type{border-bottom:none}
+.line .p{font-weight:700;white-space:nowrap}
+.total{display:flex;justify-content:space-between;padding-top:16px;font-weight:800}
+.strike{text-decoration:line-through;color:#aebbd2}
+.dollar{background:linear-gradient(160deg,#f5821f,#d96a0d);color:#fff;border:none;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.dollar .price{font-size:4.2rem;font-weight:800;line-height:1}
+.dollar .muted{color:#ffe3c8}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:44px 0 8px;text-align:center}
+.step .num{width:52px;height:52px;margin:0 auto 14px;border:2px solid #f5821f;color:#f5821f;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.25rem}
+.stars{color:#f5821f;letter-spacing:3px}
+.review .who{color:#f5821f;font-weight:700}
+input,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #ffffff2e;background:#0d1c38;color:#fff;margin:8px 0 16px;font:inherit}
+button{padding:14px 28px;border:0;border-radius:12px;background:#f5821f;color:#fff;font-weight:700;cursor:pointer;font:inherit}
+.starbtn{background:none;color:#5b6f92;font-size:28px;padding:2px}.starbtn.on{color:#f5821f}
+.cta{border:2px solid #f5821f66;border-radius:22px;padding:56px 32px;text-align:center;background:#101f3d}
+details{max-width:760px;margin:0 auto;border:1px solid #ffffff22;border-radius:16px;background:#101f3d;padding:8px 28px}
+summary{cursor:pointer;font-weight:800;font-size:1.3rem;padding:16px 0;text-align:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:" ▾";color:#f5821f}
+details ol{font-size:1.05rem;padding-bottom:16px}
+details li{margin:12px 0}
+footer{border-top:1px solid #ffffff1f;padding:48px 0;text-align:center}
+footer img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+footer .disc{max-width:820px;margin:18px auto 0;font-size:.85rem;color:#8fa0ba}
+@media(max-width:760px){.grid2,.offer,.steps{grid-template-columns:1fr}section{padding:60px 0}.hero{padding:52px 0 64px}}
+.topnav{position:sticky;top:0;z-index:10;background:#0a1730ee;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff1f}
+.topnav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.tabs{display:flex;gap:8px}
+.tabs a{padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:700;color:#aebbd2;border:1px solid transparent}
+.tabs a:hover{color:#fff}
+.tabs a.active{background:#f5821f;color:#fff;border-color:#f5821f}
+</style></head><body>
+<nav class="topnav"><div class="wrap"><a class="brand" href="index.html"><img src="images/hero.jpg" alt="">Pathfinders</a><div class="tabs"><a href="index.html">Home</a><a href="partners.html" class="active">Partners</a></div></div></nav>
+<section class="hero" style="padding-bottom:40px"><div class="wrap">
+<img class="patch" src="images/hero.jpg" alt="Pathfinders mission patch logo" style="width:min(180px,50vw)">
+<h1>Pathfinders <span class="orange">Partners</span></h1>
+<p class="sub">Tools and offers for Pathfinders members.</p>
+</div></section>
+
+<section id="partner-offer"><div class="wrap">
+<p class="kicker">Partner Offer</p>
+<h2>Your first month of TraderMatrix is <span class="orange">$1.00.</span></h2>
+<p class="center muted" style="max-width:760px;margin:auto">Pathfinders Premium members get the full TraderMatrix bundle for a dollar. The data desk that sits next to the Discord: dealer positioning, options flow and levels on your charts.</p>
+<div class="offer">
+<div class="card">
+<img src="images/lockup.png" alt="TraderMatrix" style="width:min(340px,100%);height:auto;display:block;margin:0 auto 8px">
+<div class="line"><div><strong>TraderMatrix Premium</strong><br><span class="muted">Every tool on the platform, no feature gates</span></div><div class="p">$49.99</div></div>
+<div class="line"><div><strong>Vespryx dealer overlay</strong><br><span class="muted">On TradingView, web and desktop</span></div><div class="p">$34.99</div></div>
+<div class="line"><div><strong>Indicator suite</strong><br><span class="muted">The full suite, any chart</span></div><div class="p">$7.99</div></div>
+<div class="line"><div><strong>Broker &amp; Journal Connection</strong><br><span class="muted">Read-only sync into your journal</span></div><div class="p">$9.99</div></div>
+<div class="total"><span>All three products included · Bought separately</span><span class="strike">$102.96</span></div>
+</div>
+<div class="card dollar">
+<p style="margin:0;font-weight:700">Your first month</p>
+<div class="price">$1.00</div>
+<p>then $49.99/mo</p>
+<p class="muted">Cancel anytime from Settings.</p>
+</div>
+</div>
+<div class="steps">
+<div class="step"><div class="num">1</div><p>Hold the Premium Member role in the Pathfinders Discord.</p></div>
+<div class="step"><div class="num">2</div><p>Hit Verify with Discord. TraderMatrix only checks that you are in the server with the role.</p></div>
+<div class="step"><div class="num">3</div><p>Claim. Checkout is already priced at $1.00.</p></div>
+</div>
+<div class="btns"><a class="btn" href="https://www.tradermatrix.pro/partners/pathfinders" target="_blank" rel="noopener">Verify with Discord to claim $1.00</a></div>
+<p class="center muted" style="font-size:.9rem;max-width:760px;margin:24px auto 0">Charged $1.00 today, then $49.99/month. Requires the Premium Member role in the Pathfinders Discord. New TraderMatrix customers only, one per person. Billing and cancellation are handled by TraderMatrix.</p>
+</div></section>
+
+<footer><div class="wrap">
+<img src="images/hero.jpg" alt="Pathfinders mission patch logo">
+<p>© <span id="yr">2026</span> Pathfinders. All rights reserved.</p>
+<p class="disc">We are not financial advisors. Everything shared is based on personal experience, independent research, and time in the market. Trading carries real risk. You are always responsible for your own trades and your own account — the wins are yours, and the losses are yours too. This space exists to educate and challenge your thinking, not to provide guarantees or financial advice.</p>
+</div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script></body></html>

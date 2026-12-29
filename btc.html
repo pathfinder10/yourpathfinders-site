@@ -245,7 +245,13 @@ function loadMarket(){
       var ev = d[0], m = ev.markets[0];
       state.title = ev.title || "";
       var ptb = ev.eventMetadata && ev.eventMetadata.priceToBeat;
-      state.target = (ptb != null && isFinite(ptb)) ? Number(ptb) : null;
+      if(ptb != null && isFinite(ptb)){ state.target = Number(ptb); state.targetApprox = false; }
+      else if(state.candles && state.candles.length){
+        // Gamma sometimes omits priceToBeat: fall back to Coinbase open at window start (approx)
+        var c = null;
+        for(var i=0;i<state.candles.length;i++){ if(state.candles[i].t === w){ c = state.candles[i]; break; } }
+        if(c){ state.target = c.open; state.targetApprox = true; }
+      }
       var ids = m.clobTokenIds;
       if(typeof ids === "string") ids = JSON.parse(ids);
       if(!ids || ids.length < 2) throw new Error("no token ids");

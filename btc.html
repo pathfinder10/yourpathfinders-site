@@ -56,6 +56,14 @@ display:flex;flex-direction:column;justify-content:center;min-width:0}
 .call.down{background:linear-gradient(150deg,rgba(61,10,22,.85),rgba(8,20,38,.78) 78%);border-color:#ff5c7a88}
 .call.down .word{color:var(--pink)}
 .call.wait .word{color:var(--gold)}
+.flow{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px 8px}
+.flow h3{margin:0 0 4px;font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.flow h3 .note{letter-spacing:0;text-transform:none;font-size:.72rem;color:var(--text);white-space:nowrap}
+#flowchart{display:block;width:100%;height:64px}
+.flowbar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#13233d;margin-top:6px}
+#flowbuy{background:var(--green);width:50%;transition:width .6s}
+#flowsell{background:var(--pink);flex:1}
+.flowlabels{display:flex;justify-content:space-between;color:var(--muted);font-size:.68rem;margin-top:4px}
 .sides{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .side{border-radius:10px;padding:8px 12px 9px;border:1px solid var(--line)}
 .side.over{background:linear-gradient(165deg,#0b3a22,#081426 82%);border-color:#16c78477}
@@ -133,6 +141,13 @@ footer img{width:18px;height:18px;border-radius:50%;vertical-align:-5px;margin-r
   </div>
   </div>
 
+
+  <div class="flow">
+    <h3>Order Flow <span class="note num" id="flownote">—</span></h3>
+    <canvas id="flowchart"></canvas>
+    <div class="flowbar"><div id="flowbuy"></div><div id="flowsell"></div></div>
+    <div class="flowlabels"><span id="flowbuylabel">Buy —</span><span class="num" id="flowbook">Book lean —</span><span id="flowselllabel">Sell —</span></div>
+  </div>
 
   <div class="sides">
     <div class="side over">
@@ -399,6 +414,42 @@ function drawChart(){
   });
 }
 
+
+/* ---------- order flow ---------- */
+function signedFlow(cs){return cs.reduce(function(a,c){return a+(c.close>=c.open?c.vol:-c.vol);},0);}
+function drawFlow(){
+  var cv=$("flowchart"); if(!cv) return;
+  var cs=state.candles.slice(-45), dpr=window.devicePixelRatio||1;
+  var W=cv.clientWidth,H=cv.clientHeight;
+  if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr;}
+  var ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  if(!cs.length){$("flownote").textContent="Waiting on candles…";return;}
+  var max=Math.max.apply(null,cs.map(function(c){return c.vol;}))||1;
+  var bw=W/cs.length,mid=H/2;
+  ctx.strokeStyle="#33415e";ctx.beginPath();ctx.moveTo(0,mid);ctx.lineTo(W,mid);ctx.stroke();
+  cs.forEach(function(c,i){
+    var h=Math.max(2,(c.vol/max)*(mid-3)),up=c.close>=c.open;
+    ctx.fillStyle=up?"#16c784":"#ff5c7a";
+    ctx.fillRect(i*bw+1,up?mid-h:mid,Math.max(2,bw-2),h);
+  });
+  var done=state.candles.slice(0,-1);
+  var net5=signedFlow(done.slice(-5)),net15=signedFlow(done.slice(-15));
+  var buy=0,sell=0;
+  done.slice(-15).forEach(function(c){if(c.close>=c.open)buy+=c.vol;else sell+=c.vol;});
+  var tot=buy+sell,buyPct=tot?buy/tot*100:50;
+  var fmt=function(v){return (v>=0?"+":"−")+Math.abs(v).toFixed(1)+" BTC";};
+  var note=$("flownote");
+  note.textContent="Net 5m "+fmt(net5)+" · 15m "+fmt(net15);
+  note.style.color=net15>=0?"var(--green)":"var(--pink)";
+  $("flowbuy").style.width=buyPct+"%";
+  $("flowbuylabel").textContent="Buy "+buyPct.toFixed(0)+"%";
+  $("flowselllabel").textContent="Sell "+(100-buyPct).toFixed(0)+"%";
+  if(state.up.bid!=null&&state.dn.bid!=null&&(state.up.bid+state.dn.bid)>0){
+    var lean=state.up.bid/(state.up.bid+state.dn.bid)*100;
+    $("flowbook").textContent="Book bid lean: "+(lean>=50?"Up ":"Down ")+Math.max(lean,100-lean).toFixed(0)+"%";
+  }else $("flowbook").textContent="Book lean —";
+}
+
 /* ---------- render ---------- */
 function render(){
   var now = Date.now()/1000;
@@ -474,7 +525,7 @@ function render(){
     $("volnote").textContent = label + " · σ " + bpMin.toFixed(1) + "bp/min";
   }
 
-  drawChart();
+  drawChart(); drawFlow();
 }
 
 /* ---------- loops ---------- */

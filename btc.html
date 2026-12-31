@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pathfinders — BTC 15-Minute Dashboard</title>
-<meta name="description" content="Live BTC 15-minute dashboard: candles, model probability, BUY UP / BUY DOWN / WAIT. Analytics only, not financial advice.">
+<meta name="description" content="Live BTC 15-minute dashboard: candles, model probability, BUY UP / BUY DOWN / STAY OUT. Analytics only, not financial advice.">
 <style>
 *{box-sizing:border-box}
 :root{--bg:#040a16;--panel:#081426;--line:#16294a;--text:#eef2fa;--muted:#8fa3c2;
@@ -44,11 +44,13 @@ width:min(430px,78%);opacity:.45;filter:grayscale(1);pointer-events:none;user-se
 .prob .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--pink),#33415e 50%,var(--green))}
 .prob .pin{position:absolute;top:-2px;width:4px;height:7px;border-radius:2px;background:#fff;box-shadow:0 0 6px #000;transform:translateX(-50%)}
 .call{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1}
-.call .word{font-size:1.45rem;font-weight:900;letter-spacing:.03em;line-height:1;white-space:nowrap}
+.call .word{font-size:1.45rem;font-weight:900;letter-spacing:.03em;line-height:1;white-space:nowrap;text-transform:uppercase;animation:softblink 1.6s ease-in-out infinite}
+@keyframes softblink{0%,100%{opacity:1}50%{opacity:.42}}
+@media(prefers-reduced-motion:reduce){.call .word,.volwarn{animation:none}}
 .call .why{color:var(--muted);font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .call.up .word{color:var(--green)}
 .call.down .word{color:var(--pink)}
-.call.wait .word{color:var(--gold)}
+.call.wait .word{color:#22d3ee;text-shadow:0 0 14px #22d3ee66}
 .flow{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px 8px}
 .flow h3{margin:0 0 4px;font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
 .flow h3 .note{letter-spacing:0;text-transform:none;font-size:.72rem;color:var(--text);white-space:nowrap}
@@ -92,7 +94,7 @@ footer img{width:18px;height:18px;border-radius:50%;vertical-align:-5px;margin-r
  .strip .cell{padding:5px 7px}.strip .v{font-size:.9rem}.strip .small .v{font-size:.76rem}
  #countdown{font-size:1.02rem}
  .prob .k{display:none}.prob .big{font-size:1.3rem}
- .call{gap:8px}.call .word{font-size:1.3rem}.call .why{font-size:.7rem}
+ .call{gap:7px}.call .word{font-size:1.12rem}.call .why{font-size:.68rem}
  header .sub{display:none}
 }
 </style>
@@ -122,13 +124,13 @@ footer img{width:18px;height:18px;border-radius:50%;vertical-align:-5px;margin-r
     <canvas id="chart"></canvas>
   <div class="callout">
     <div class="call wait" id="call">
-      <div class="word" id="callword">WAIT</div>
+      <div class="word" id="callword">STAY OUT</div>
       <div class="prob">
         <div class="k">Model Up</div>
         <div class="big num" id="prob">—</div>
         <div class="bar"><div class="pin" id="probpin" style="left:50%"></div></div>
       </div>
-      <div class="why" id="callwhy">Loading live data…</div>
+      <div class="why" id="callwhy">Waiting on live data — no agreement yet.</div>
     </div>
   </div>
   </div>
@@ -444,6 +446,33 @@ function drawFlow(){
   }else $("flowbook").textContent="Book lean —";
 }
 
+
+/* ---------- STAY OUT voters ---------- */
+function verdictVoters(p, pace){
+  var dir = p >= 0.5 ? 1 : -1, votes = [];
+  /* 1 distance from beat */
+  votes.push(state.spot != null && state.target != null ? (state.spot >= state.target ? 1 : -1) : 0);
+  var done = state.candles.slice(0,-1);
+  /* 2 momentum: last 5 completed minutes */
+  if(done.length >= 6){
+    var m = done[done.length-1].close - done[done.length-6].close;
+    votes.push(Math.abs(m) < state.spot*0.0002 ? 0 : (m > 0 ? 1 : -1));
+  } else votes.push(0);
+  /* 3 order flow: signed volume, last 15m */
+  if(done.length >= 5){
+    var nf = signedFlow(done.slice(-15));
+    votes.push(nf === 0 ? 0 : (nf > 0 ? 1 : -1));
+  } else votes.push(0);
+  /* 4 book lean */
+  if(state.up.bid != null && state.dn.bid != null && (state.up.bid + state.dn.bid) > 0){
+    var lean = state.up.bid/(state.up.bid + state.dn.bid);
+    votes.push(lean > 0.55 ? 1 : (lean < 0.45 ? -1 : 0));
+  } else votes.push(0);
+  var aligned = votes.filter(function(v){ return v === dir; }).length;
+  var opposed = votes.filter(function(v){ return v === -dir; }).length;
+  return {aligned:aligned, opposed:opposed, total:votes.length};
+}
+
 /* ---------- render ---------- */
 function render(){
   var now = Date.now()/1000;
@@ -481,24 +510,39 @@ function render(){
   $("dnedge").textContent = "Edge " + (edgeDn == null ? "—" : signC(edgeDn));
   $("dnedge").style.color = edgeDn == null ? "" : (edgeDn > FEE_BUFFER ? "var(--pink)" : "var(--muted)");
 
+  var pace = volumePace();
   var call = $("call"), word = $("callword"), why = $("callwhy");
   if(p == null){
-    call.className = "call wait"; word.textContent = "WAIT";
+    call.className = "call wait"; word.textContent = "STAY OUT";
     why.textContent = state.target == null ? "Waiting on Polymarket price-to-beat…" : "Waiting on spot/volatility data…";
-  } else if(p > 0.55 && edgeUp != null && edgeUp > FEE_BUFFER){
-    call.className = "call up"; word.textContent = "BUY UP";
-    why.textContent = "Model " + fmtPct(p) + " vs ask " + fmtC(state.up.ask) + " — edge " + signC(edgeUp) + " clears fees.";
-  } else if(p < 0.45 && edgeDn != null && edgeDn > FEE_BUFFER){
-    call.className = "call down"; word.textContent = "BUY DOWN";
-    why.textContent = "Model Down " + fmtPct(1-p) + " vs ask " + fmtC(state.dn.ask) + " — edge " + signC(edgeDn) + " clears fees.";
   } else {
-    call.className = "call wait"; word.textContent = "WAIT";
-    why.textContent = (p >= 0.45 && p <= 0.55)
-      ? "Inside the 45–55% no-trade band — coin flip after fees."
-      : "Edge doesn't clear the ~2¢ fee buffer at current asks.";
+    var v = verdictVoters(p, pace);
+    var voters = "Voters " + v.aligned + "/" + v.total + " with the call" + (v.opposed ? " · " + v.opposed + " opposed" : "");
+    var sigNow = sigmaPerMin();
+    var minsLeftNow = Math.max(endsIn/60, 0.05);
+    var zNow = (sigNow && state.spot != null && state.target != null)
+      ? Math.log(state.spot/state.target)/(sigNow*Math.sqrt(minsLeftNow)) : null;
+    var stayReason = null;
+    if(!fresh) stayReason = "Stale feed — no agreement strong enough.";
+    else if(pace != null && pace < 0.6) stayReason = "Low volume — signals too thin to trust.";
+    else if(endsIn <= 60 && zNow != null && Math.abs(zNow) < 1) stayReason = "Near beat, late window — flip risk high.";
+    else if(v.opposed >= 2 || v.aligned < 3) stayReason = "Signals opposed — no agreement strong enough.";
+    else if(p >= 0.45 && p <= 0.55) stayReason = "No agreement strong enough — 45–55% coin flip after fees.";
+    else if(!((p > 0.55 && edgeUp != null && edgeUp > FEE_BUFFER) ||
+               (p < 0.45 && edgeDn != null && edgeDn > FEE_BUFFER)))
+      stayReason = "Edge too thin after fees — under the ~2¢ buffer.";
+    if(stayReason){
+      call.className = "call wait"; word.textContent = "STAY OUT";
+      why.textContent = stayReason + " " + voters + ".";
+    } else if(p > 0.55){
+      call.className = "call up"; word.textContent = "BUY UP";
+      why.textContent = "Model " + fmtPct(p) + " vs ask " + fmtC(state.up.ask) + " — edge " + signC(edgeUp) + " clears fees. " + voters + ".";
+    } else {
+      call.className = "call down"; word.textContent = "BUY DOWN";
+      why.textContent = "Model Down " + fmtPct(1-p) + " vs ask " + fmtC(state.dn.ask) + " — edge " + signC(edgeDn) + " clears fees. " + voters + ".";
+    }
   }
 
-  var pace = volumePace();
   var fill = $("pacefill");
   if(pace == null){ fill.style.width = "0%"; $("pacenote").textContent = "—"; $("volwarn").style.display = "none"; }
   else{
